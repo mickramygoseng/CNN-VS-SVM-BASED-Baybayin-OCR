@@ -28,7 +28,7 @@ class SVM:
 
         
         x = np.stack(
-            df["Features"]
+            df["Image"]
             .apply(lambda img: img.flatten())
             .to_numpy()
         )

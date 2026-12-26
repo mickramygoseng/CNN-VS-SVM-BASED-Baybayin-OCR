@@ -28,18 +28,23 @@ extract only the grouped dataset and make sure to extract it in **data\raw_datas
 **STEP 2: Convert the Image files into Binary Vector**
 
 ```
-python modules\pre_processing\preprocess.py
+python modules\pre_processing\run_preprocessing.py
 ```
 
 **STEP 3: Apply Repeated Stratified K-fold Cross Validation**
 
 ```
-python modules\sampling\sample.py
+python modules\sampling\run_sampling.py
 ```
 
-**STEP 4: Train and Evaluate SVM and CNN models**
+**STEP 4: Apply Image Augmentation**
 ```
-python modules\evaluation\evaluate.py
+python modules\augmentation\run_augmentation.py
+```
+
+**STEP 5: Train and Evaluate SVM and CNN models**
+```
+python modules\evaluation\run_evaluate.py
 ```
 
 ## 🔎 Validating Dataset Sanity
@@ -62,7 +67,6 @@ to analyze the frameworks developed in this study across multiple performance me
 **Statistical Tools Applied**
 - Support Vector Machine
 - Convolutional Neural Network
-- MANOVA
 
 **Objectives**
 - To Develop Baybayin Optical Character Recognition frameworks using Classical Machine Learning and Neural Network models

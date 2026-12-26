@@ -11,11 +11,11 @@ save_dataset = 'data/processed_dataset'
 preprocess = Preprocess()
 svm_data = {
     "Character" : [],
-    "Features" : []
+    "Image" : []
 }
 cnn_data = {
     "Character" : [],
-    "Pixels" : []
+    "Image" : []
 }
 
 # Fetch images
@@ -38,12 +38,12 @@ for character in character_metadata:
         # Preprocess data for SVM models
         svm_preprocessed = preprocess.begin(character_sample, model_type="SVM")
         svm_data["Character"].append(character_group)
-        svm_data["Features"].append(svm_preprocessed)
+        svm_data["Image"].append(svm_preprocessed)
 
         # Preprocess data for SVM models
         cnn_preprocessed = preprocess.begin(character_sample, model_type="CNN")
         cnn_data["Character"].append(character_group)
-        cnn_data["Pixels"].append(cnn_preprocessed)
+        cnn_data["Image"].append(cnn_preprocessed)
 
         print(
             f'\rPhase 2: Group {character_group_tracker}/{len(character_metadata)} ("{character_group}") || '
@@ -51,6 +51,9 @@ for character in character_metadata:
             end='', 
             flush=True
         )
+
+# Save preprocessed dataset
+os.makedirs(save_dataset, exist_ok=True)
 
 # Save preprocessed dataset
 svm_df = pd.DataFrame(svm_data)

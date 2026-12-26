@@ -11,7 +11,7 @@ class Preprocess:
             output = (array > 127).astype(np.uint8)
 
         elif model_type == "CNN":
-            array = np.array(img)
+            array = np.array(img.convert("RGB"))
             output = array.astype(np.float32) / 255.0
 
         return output

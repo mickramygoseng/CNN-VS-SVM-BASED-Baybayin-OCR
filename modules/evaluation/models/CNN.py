@@ -14,8 +14,8 @@ class CNN:
 
     def run(self):
         # label and value splits
-        x_train = np.stack(self.train_dataset["Pixels"].to_numpy())
-        x_test = np.stack(self.test_dataset["Pixels"].to_numpy())
+        x_train = np.stack(self.train_dataset["Image"].to_numpy())
+        x_test = np.stack(self.test_dataset["Image"].to_numpy())
 
         y_train = self.encoder.transform(self.train_dataset["Character"]) 
         y_test = self.encoder.transform(self.test_dataset["Character"])
@@ -23,7 +23,7 @@ class CNN:
 
         
         cnn = models.Sequential([
-            layers.Input(shape=(32, 32, 1)),
+            layers.Input(shape=(32, 32, 3)),
             layers.Conv2D(32, (3, 3), activation="relu"),
             layers.MaxPooling2D((2, 2)),
             layers.Conv2D(64, (3, 3), activation="relu"),
