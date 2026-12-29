@@ -42,7 +42,12 @@ python modules\sampling\run_sampling.py
 python modules\augmentation\run_augmentation.py
 ```
 
-**STEP 5: Train and Evaluate SVM and CNN models**
+**STEP 5: Fine Tune SVM and CNN models using grid search**
+```
+python modules\fine_tuning\run_fine_tuning.py
+```
+
+**STEP 6: Train and Evaluate SVM and CNN models**
 ```
 python modules\evaluation\run_evaluate.py
 ```
